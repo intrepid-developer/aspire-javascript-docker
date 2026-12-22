@@ -16,7 +16,7 @@ var postgres = builder.AddPostgres("postgres")
 var database = postgres.AddDatabase("movies");
 
 // Register our .Net Api
-var api = builder.AddProject<Projects.AspireJs_Api>("api")
+var api = builder.AddDotnetProject("api", "../AspireJs.Api/AspireJs.Api.csproj")
     .WithExternalHttpEndpoints()
     .WithReference(database).WaitFor(database)
     .WithComputeEnvironment(env)
@@ -27,7 +27,7 @@ var api = builder.AddProject<Projects.AspireJs_Api>("api")
 
 // Register our Vue.js Web App
 var web = builder.AddViteApp("web", "../AspireJs.Web/")
-    .WithNpmPackageInstallation()
+    .WithNpm()
     .WithExternalHttpEndpoints()
     .WithReference(api).WaitFor(api)
     .PublishAsDockerFile()
